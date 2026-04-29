@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  ocr:
+    container_name: ocr
+    image: registry.cn-chengdu.aliyuncs.com/janfish/swoft
+    working_dir: /data
+    restart: always
+    environment:
+      - APP_ENV=dev
+      - SCAN_CACHEABLE=false
+    volumes:
+      - ./:/data
+    command: ["php", "-a"]
+    tty: true

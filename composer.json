@@ -1,0 +1,25 @@
+{
+    "name": "qwen/image-ocr",
+    "description": "基于通义千问大模型的图片文字识别与JSON结构化输出库",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["qwen", "ocr", "image", "ai", "llm", "dashscope"],
+    "require": {
+        "php": ">=7.2",
+        "guzzlehttp/guzzle": "^6.5|^7.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Qwen\\ImageOcr\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Qwen\\ImageOcr\\Tests\\": "tests/"
+        }
+    },
+    "minimum-stability": "stable"
+}
