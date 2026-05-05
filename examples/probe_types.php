@@ -20,7 +20,7 @@ use Qwen\ImageOcr\OcrType\BackDrivingLicense;
 use Qwen\ImageOcr\Exception\ApiException;
 use Qwen\ImageOcr\Exception\OcrException;
 
-$client = new Client('sk-dcefc4935b8c4211a7a711256e1491bb');
+$client = new Client('sk-xxx');
 
 $cases = [
     //营业执照
