@@ -11,7 +11,7 @@ class Config
     const DEFAULT_BASE_URL = 'https://dashscope.aliyuncs.com/compatible-mode/v1';
 
     /** 默认模型 */
-    const DEFAULT_MODEL = 'qwen-vl-plus';
+    const DEFAULT_MODEL = 'qwen-vl-ocr'; //qwen-vl-plus-latest
 
     /** 默认超时（秒） */
     const DEFAULT_TIMEOUT = 60;

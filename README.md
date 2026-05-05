@@ -1,13 +1,13 @@
 # Qwen Image OCR
 
-基于通义千问视觉大模型（qwen-vl-plus）的图片文字识别与 JSON 结构化输出 PHP 库。
+基于通义千问视觉大模型（qwen-vl-ocr）的图片文字识别与 JSON 结构化输出 PHP 库。
 
 通过调用阿里云 DashScope API，将图片中的文字内容智能识别并自动解析为结构化 JSON 数据。内置 9 种中国常见证件/票据类型的专用识别模板，开箱即用。
 
 ## 特性
 
 - 基于 PHP 7.2+，使用 Guzzle HTTP 客户端
-- 调用通义千问视觉模型（qwen-vl-plus）识别图片中的文字
+- 调用通义千问视觉模型（qwen-vl-ocr）识别图片中的文字
 - 自动解析模型返回的 JSON 结构化数据（支持纯 JSON 和 Markdown 代码块格式）
 - 内置 9 种证件/票据类型专用 Prompt 模板，精准提取字段
 - 支持自定义 Prompt 指令和 PromptBuilder 替换
@@ -32,6 +32,24 @@
 
 ```bash
 composer require qwen/image-ocr
+```
+
+## 阿里云 Qwen 模型计费价格
+
+| 模型 | 类型 | 输入价格 | 输出价格 |
+|------|------|----------|----------|
+| qwen-vl-ocr  | 视觉识别 · OCR 专项  | ¥0.3 / 百万 token | ¥0.5 / 百万 token |
+| qwen-vl-plus-latest | 视觉理解 · 多模态增强 | ¥0.8 / 百万 token | ¥2.0 / 百万 token |
+
+
+> 计费单位：元（CNY）/ 每百万 token
+
+仅需 OCR 文字识别，降低成本，默认使用 `qwen-vl-ocr` 模型；存在手写识别可切换为 `qwen-vl-plus-latest` 
+
+```php
+$client = new Client('sk-xxxxxxxx', [
+    'model' => 'qwen-vl-plus-latest',
+]);
 ```
 
 ## 快速开始
@@ -168,7 +186,7 @@ $result = $client->recognizeAs('https://example.com/driving-back.jpg', new BackD
 - `$apiKeyOrConfig`：API Key 字符串或 `Config` 实例
 - `$options`：可选配置数组
   - `base_url`：API 端点（默认：`https://dashscope.aliyuncs.com/compatible-mode/v1`）
-  - `model`：模型名称（默认：`qwen-vl-plus`）
+  - `model`：模型名称（默认：`qwen-vl-ocr`）
   - `timeout`：请求超时秒数（默认：60）
   - `temperature`：采样温度 [0, 2]（默认：0，确定性输出）
   - `top_p`：核采样阈值 (0, 1]，与 temperature 二选一
@@ -334,7 +352,7 @@ use Qwen\ImageOcr\Client;
 
 $config = new Config('sk-xxxxxxxx', [
     'base_url'       => 'https://dashscope.aliyuncs.com/compatible-mode/v1',
-    'model'          => 'qwen-vl-max',
+    'model'          => 'qwen-vl-ocr',
     'timeout'        => 90,
     'temperature'    => 0,
     'top_k'          => 20,
