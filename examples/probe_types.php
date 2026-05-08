@@ -24,20 +24,21 @@ $client = new Client('');
 
 $cases = [
     //营业执照
-    ['type' => new BusinessLicense(),     'url' => 'http://e.baoxingtong.cn/img/company/front.jpg'],
-   //车辆合格证
-    ['type' => new Certificate(),         'url' => 'http://e.baoxingtong.cn/img/cert/front.jpg'],
-    //身份证
-    ['type' => new FrontIdCard(),         'url' => 'http://e.baoxingtong.cn/img/id/front.jpg'],
-    ['type' => new BackIdCard(),          'url' => 'http://e.baoxingtong.cn/img/id/back.jpg'],
+    // ['type' => new BusinessLicense(),     'url' => 'http://e.baoxingtong.cn/img/company/yy3.jpg'],
+    ['type' => new BusinessLicense(),     'url' => 'http://e.baoxingtong.cn/img/company/yy3x.png'],
+//    //车辆合格证
+//     ['type' => new Certificate(),         'url' => 'http://e.baoxingtong.cn/img/cert/front.jpg'],
+//     //身份证
+//     ['type' => new FrontIdCard(),         'url' => 'http://e.baoxingtong.cn/img/id/front.jpg'],
+//     ['type' => new BackIdCard(),          'url' => 'http://e.baoxingtong.cn/img/id/back.jpg'],
    //发票
-    ['type' => new CarInvoice(),          'url' => 'http://e.baoxingtong.cn/img/invoice/front.jpg'],
-    //行驶证
-    ['type' => new FrontLicense(),        'url' => 'http://e.baoxingtong.cn/img/vehicle/front.jpg'],
-    ['type' => new BackLicense(),         'url' => 'http://e.baoxingtong.cn/img/vehicle/back.jpg'],
-   //驾驶证
-    ['type' => new FrontDrivingLicense(), 'url' => 'http://e.baoxingtong.cn/img/driving/front.png'],
-    ['type' => new BackDrivingLicense(),  'url' => 'http://e.baoxingtong.cn/img/driving/back.png'],
+    // ['type' => new CarInvoice(),          'url' => 'http://e.baoxingtong.cn/img/invoice/f3.jpg'],
+//     //行驶证
+//     ['type' => new FrontLicense(),        'url' => 'http://e.baoxingtong.cn/img/vehicle/front.jpg'],
+//     ['type' => new BackLicense(),         'url' => 'http://e.baoxingtong.cn/img/vehicle/back.jpg'],
+//    //驾驶证
+//     ['type' => new FrontDrivingLicense(), 'url' => 'http://e.baoxingtong.cn/img/driving/front.png'],
+//     ['type' => new BackDrivingLicense(),  'url' => 'http://e.baoxingtong.cn/img/driving/back.png'],
 ];
 
 
@@ -52,7 +53,10 @@ foreach ($cases as $case) {
     echo str_repeat('-', 60) . "\n";
 
     try {
+        $start = microtime(true);
         $result = $client->recognizeAs($url, $case['type']);
+        $elapsed = round(microtime(true) - $start, 3);
+        echo "耗时：{$elapsed}s\n";
         echo $result->toJson() . "\n";
     } catch (ApiException $e) {
         echo "[ApiException] HTTP {$e->getStatusCode()}: {$e->getMessage()}\n";
