@@ -40,7 +40,7 @@ composer require qwen/image-ocr
 |------|------|----------|----------|
 | qwen-vl-ocr  | 视觉识别 · OCR 专项  | ¥0.3 / 百万 token | ¥0.5 / 百万 token |
 | qwen-vl-plus-latest | 视觉理解 · 多模态增强 | ¥0.8 / 百万 token | ¥2.0 / 百万 token |
-
+|  qwen3.6-flash | 视觉理解 · 多模态增强 | ¥1.2 / 百万 token | ¥7.2 / 百万 token |
 
 > 计费单位：元（CNY）/ 每百万 token
 
