@@ -49,7 +49,10 @@ foreach ($cases as $case) {
     echo str_repeat('-', 60) . "\n";
 
     try {
+        $start = microtime(true);
         $result = $client->recognizeAs($url, $case['type']);
+        $elapsed = round(microtime(true) - $start, 3);
+        echo "耗时：{$elapsed}s\n";
         echo $result->toJson() . "\n";
     } catch (ApiException $e) {
         echo "[ApiException] HTTP {$e->getStatusCode()}: {$e->getMessage()}\n";
