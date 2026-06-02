@@ -18,6 +18,7 @@
 
 | 类型 | 类名 | 标识符 | 说明 |
 |------|------|--------|------|
+| 身份证正面 | `VehicleLicense` | `vehicle_license` | 车牌号码 |
 | 身份证正面 | `FrontIdCard` | `frontIdCard` | 姓名、性别、民族、出生日期、住址、身份证号 |
 | 身份证背面 | `BackIdCard` | `backIdCard` | 签发机关、有效期限 |
 | 营业执照 | `BusinessLicense` | `businessLicense` | 统一社会信用代码、企业名称、法人、经营范围等 14 个字段 |

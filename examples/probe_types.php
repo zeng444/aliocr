@@ -8,43 +8,40 @@
 require __DIR__ . '/../vendor/autoload.php';
 
 use Qwen\ImageOcr\Client;
-use Qwen\ImageOcr\OcrType\BusinessLicense;
-use Qwen\ImageOcr\OcrType\Certificate;
-use Qwen\ImageOcr\OcrType\FrontIdCard;
-use Qwen\ImageOcr\OcrType\BackIdCard;
-use Qwen\ImageOcr\OcrType\CarInvoice;
-use Qwen\ImageOcr\OcrType\FrontLicense;
-use Qwen\ImageOcr\OcrType\BackLicense;
-use Qwen\ImageOcr\OcrType\FrontDrivingLicense;
-use Qwen\ImageOcr\OcrType\BackDrivingLicense;
 use Qwen\ImageOcr\Exception\ApiException;
 use Qwen\ImageOcr\Exception\OcrException;
+use Qwen\ImageOcr\OcrType\VehicleLicense;
 
-$client = new Client('sk-xxx');
+$client = new Client('sk-dcefc4935b8c4211a7a711256e1491bb');
 
 $cases = [
-    //营业执照
-    ['type' => new BusinessLicense(),     'url' => 'http://e.baoxingtong.cn/img/company/front.jpg'],
-   //车辆合格证
-    ['type' => new Certificate(),         'url' => 'http://e.baoxingtong.cn/img/cert/front.jpg'],
-    //身份证
-    ['type' => new FrontIdCard(),         'url' => 'http://e.baoxingtong.cn/img/id/front.jpg'],
-    ['type' => new BackIdCard(),          'url' => 'http://e.baoxingtong.cn/img/id/back.jpg'],
-   //发票
-    ['type' => new CarInvoice(),          'url' => 'http://e.baoxingtong.cn/img/invoice/front.jpg'],
-    //行驶证
-    ['type' => new FrontLicense(),        'url' => 'http://e.baoxingtong.cn/img/vehicle/front.jpg'],
-    ['type' => new BackLicense(),         'url' => 'http://e.baoxingtong.cn/img/vehicle/back.jpg'],
-   //驾驶证
-    ['type' => new FrontDrivingLicense(), 'url' => 'http://e.baoxingtong.cn/img/driving/front.png'],
-    ['type' => new BackDrivingLicense(),  'url' => 'http://e.baoxingtong.cn/img/driving/back.png'],
+    // //营业执照
+    // ['type' => new BusinessLicense(), 'url' => 'http://e.baoxingtong.cn/img/company/front.jpg'],
+    // //车辆合格证
+    // ['type' => new Certificate(), 'url' => 'http://e.baoxingtong.cn/img/cert/front.jpg'],
+    // //身份证
+    // ['type' => new FrontIdCard(), 'url' => 'http://e.baoxingtong.cn/img/id/front.jpg'],
+    // ['type' => new BackIdCard(), 'url' => 'http://e.baoxingtong.cn/img/id/back.jpg'],
+    // //发票
+    // ['type' => new CarInvoice(), 'url' => 'http://e.baoxingtong.cn/img/invoice/front.jpg'],
+    // //行驶证
+    // ['type' => new FrontLicense(), 'url' => 'http://e.baoxingtong.cn/img/vehicle/front.jpg'],
+    // ['type' => new BackLicense(), 'url' => 'http://e.baoxingtong.cn/img/vehicle/back.jpg'],
+    // //驾驶证
+    // ['type' => new FrontDrivingLicense(), 'url' => 'http://e.baoxingtong.cn/img/driving/front.png'],
+    // ['type' => new BackDrivingLicense(), 'url' => 'http://e.baoxingtong.cn/img/driving/back.png'],
+    //车牌
+    ['type' => new VehicleLicense(), 'url' => 'http://e.baoxingtong.cn/img/license/1.jpg'],
+    ['type' => new VehicleLicense(), 'url' => 'http://e.baoxingtong.cn/img/license/2.jpg'],
+    ['type' => new VehicleLicense(), 'url' => 'http://e.baoxingtong.cn/img/license/3.jpg'],
+    ['type' => new VehicleLicense(), 'url' => 'http://e.baoxingtong.cn/img/license/4.jpg'],
+    ['type' => new VehicleLicense(), 'url' => 'http://e.baoxingtong.cn/img/license/5.jpg'],
+    ['type' => new VehicleLicense(), 'url' => 'http://e.baoxingtong.cn/img/license/6.jpg'],
 ];
-
-
 
 foreach ($cases as $case) {
     $typeName = $case['type']->getTypeName();
-    $url      = $case['url'];
+    $url = $case['url'];
 
     echo "\n" . str_repeat('=', 60) . "\n";
     echo "类型：{$typeName}\n";
