@@ -15,7 +15,7 @@ class OcrResultTest extends TestCase
         $this->result = new OcrResult(
             '{"texts":["hello"],"summary":"test"}',
             ['texts' => ['hello'], 'summary' => 'test'],
-            ['choices' => [['message' => ['content' => '{"texts":["hello"],"summary":"test"}']]]],
+            ['choices' => [['message' => ['content' => '{"texts":["hello"],"summary":"test"}']]]]
         );
     }
 

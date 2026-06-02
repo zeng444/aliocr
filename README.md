@@ -18,7 +18,7 @@
 
 | 类型 | 类名 | 标识符 | 说明 |
 |------|------|--------|------|
-| 身份证正面 | `VehicleLicense` | `vehicle_license` | 车牌号码 |
+| 车牌 | `VehicleLicense` | `vehicle_license` | 车牌号码 |
 | 身份证正面 | `FrontIdCard` | `frontIdCard` | 姓名、性别、民族、出生日期、住址、身份证号 |
 | 身份证背面 | `BackIdCard` | `backIdCard` | 签发机关、有效期限 |
 | 营业执照 | `BusinessLicense` | `businessLicense` | 统一社会信用代码、企业名称、法人、经营范围等 14 个字段 |
@@ -40,16 +40,16 @@ composer require qwen/image-ocr
 | 模型 | 类型 | 输入价格 | 输出价格 |
 |------|------|----------|----------|
 | qwen-vl-ocr  | 视觉识别 · OCR 专项  | ¥0.3 / 百万 token | ¥0.5 / 百万 token |
-| qwen-vl-plus-latest | 视觉理解 · 多模态增强 | ¥0.8 / 百万 token | ¥2.0 / 百万 token |
+| qwen-vl-plus | 视觉理解 · 多模态增强 | ¥0.8 / 百万 token | ¥2.0 / 百万 token |
 |  qwen3.6-flash | 视觉理解 · 多模态增强 | ¥1.2 / 百万 token | ¥7.2 / 百万 token |
 
 > 计费单位：元（CNY）/ 每百万 token
 
-仅需 OCR 文字识别，降低成本，默认使用 `qwen-vl-ocr` 模型；存在手写识别可切换为 `qwen-vl-plus-latest` 
+仅需 OCR 文字识别，降低成本，默认使用 `qwen-vl-ocr` 模型；存在手写识别可切换为 `qwen-vl-plus` 
 
 ```php
 $client = new Client('sk-xxxxxxxx', [
-    'model' => 'qwen-vl-plus-latest',
+    'model' => 'qwen-vl-plus',
 ]);
 ```
 
@@ -127,6 +127,7 @@ use Qwen\ImageOcr\OcrType\FrontLicense;
 use Qwen\ImageOcr\OcrType\BackLicense;
 use Qwen\ImageOcr\OcrType\FrontDrivingLicense;
 use Qwen\ImageOcr\OcrType\BackDrivingLicense;
+use Qwen\ImageOcr\OcrType\VehicleLicense;
 use Qwen\ImageOcr\Exception\ApiException;
 use Qwen\ImageOcr\Exception\OcrException;
 
@@ -171,6 +172,10 @@ $result = $client->recognizeAs('https://example.com/driving-front.jpg', new Fron
 // 驾驶证背面
 $result = $client->recognizeAs('https://example.com/driving-back.jpg', new BackDrivingLicense());
 // 输出字段：name, recordNumber, record, licenseNumber
+
+// 车牌
+$result = $client->recognizeAs('https://example.com/license-plate.jpg', new VehicleLicense());
+// 输出字段：license_plate（车牌号码，自动去除 "·" 和空格）
 ```
 
 ## API 文档
@@ -276,6 +281,7 @@ $result->getRawResponse();          // API 完整响应
 | `getSystemPrompt()` | 返回系统提示词（role: system 消息内容） |
 | `getUserPrompt()` | 返回用户提示词（包含字段提取指令和 JSON 格式要求） |
 | `getTypeName()` | 返回证件类型标识符（camelCase） |
+| `processResult(array $data): array` | 对解析后的结构化数据做后处理（如清洗噪音字符）。默认实现直接返回原数据，可按需覆盖 |
 
 ### 自定义证件类型
 
@@ -305,6 +311,16 @@ class BankCard extends AbstractOcrType
 
 只输出 JSON，不要包含任何额外说明。如某字段无法识别，对应值设为空字符串。
 PROMPT;
+    }
+
+    public function processResult(array $data): array
+    {
+        // 去除卡号中的空格
+        if (!empty($data['cardNumber'])) {
+            $data['cardNumber'] = preg_replace('/\s/', '', $data['cardNumber']);
+        }
+
+        return $data;
     }
 }
 
@@ -403,7 +419,8 @@ aliocr/
 │   │   ├── FrontLicense.php          # 行驶证正页
 │   │   ├── BackLicense.php           # 行驶证副页
 │   │   ├── FrontDrivingLicense.php   # 驾驶证正面
-│   │   └── BackDrivingLicense.php    # 驾驶证背面
+│   │   ├── BackDrivingLicense.php    # 驾驶证背面
+│   │   └── VehicleLicense.php        # 车牌号
 │   ├── Parser/
 │   │   └── JsonParser.php            # JSON 解析器（支持 Markdown 代码块提取）
 │   └── Prompt/

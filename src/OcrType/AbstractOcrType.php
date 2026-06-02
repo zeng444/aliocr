@@ -29,4 +29,14 @@ abstract class AbstractOcrType implements OcrTypeInterface
      * 返回证件类型标识符，由子类实现
      */
     abstract public function getTypeName(): string;
+
+    /**
+     * {@inheritdoc}
+     *
+     * 默认不做任何处理，子类可覆盖以实现自定义清洗/规范化逻辑。
+     */
+    public function processResult(array $data): array
+    {
+        return $data;
+    }
 }

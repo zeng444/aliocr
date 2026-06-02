@@ -27,4 +27,15 @@ interface OcrTypeInterface
      * 例如：frontIdCard、backLicense、carInvoice
      */
     public function getTypeName(): string;
+
+    /**
+     * 对解析后的结构化数据进行后处理
+     *
+     * 可用于清洗模型输出中的噪音字符（如车牌号中的 "·"），
+     * 或对字段值做格式规范化。默认实现直接返回原数据。
+     *
+     * @param array $data JsonParser 解析后的结构化数组
+     * @return array 处理后的数组
+     */
+    public function processResult(array $data): array;
 }

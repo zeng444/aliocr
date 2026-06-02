@@ -14,6 +14,7 @@ use Qwen\ImageOcr\Config;
 use Qwen\ImageOcr\Exception\ApiException;
 use Qwen\ImageOcr\Exception\OcrException;
 use Qwen\ImageOcr\OcrResult;
+use Qwen\ImageOcr\OcrType\VehicleLicense;
 
 class ClientTest extends TestCase
 {
@@ -171,5 +172,56 @@ class ClientTest extends TestCase
         } catch (ApiException $e) {
             $this->assertSame(403, $e->getStatusCode());
         }
+    }
+
+    public function testRecognizeAsVehicleLicenseStripsMiddleDot(): void
+    {
+        // 模型返回了带 "·" 的车牌号
+        $jsonContent = json_encode([
+            'license_plate' => '津H·SB555',
+        ]);
+
+        $client = $this->buildClient([
+            new Response(200, ['Content-Type' => 'application/json'], $this->makeApiResponse($jsonContent)),
+        ]);
+
+        $result = $client->recognizeAs('https://example.com/license.jpg', new VehicleLicense());
+
+        // "·" 应被 processResult() 剥离
+        $this->assertSame('津HSB555', $result->get('license_plate'));
+    }
+
+    public function testRecognizeAsVehicleLicenseStripsSpace(): void
+    {
+        // 模型返回了带空格的车牌号
+        $jsonContent = json_encode([
+            'license_plate' => '沪A E8888',
+        ]);
+
+        $client = $this->buildClient([
+            new Response(200, ['Content-Type' => 'application/json'], $this->makeApiResponse($jsonContent)),
+        ]);
+
+        $result = $client->recognizeAs('https://example.com/license.jpg', new VehicleLicense());
+
+        // 空格应被 processResult() 剥离
+        $this->assertSame('沪AE8888', $result->get('license_plate'));
+    }
+
+    public function testRecognizeAsVehicleLicenseWithoutMiddleDot(): void
+    {
+        // 模型返回了不含分隔符的车牌号
+        $jsonContent = json_encode([
+            'license_plate' => '津HSB555',
+        ]);
+
+        $client = $this->buildClient([
+            new Response(200, ['Content-Type' => 'application/json'], $this->makeApiResponse($jsonContent)),
+        ]);
+
+        $result = $client->recognizeAs('https://example.com/license.jpg', new VehicleLicense());
+
+        // 正常车牌号不受影响
+        $this->assertSame('津HSB555', $result->get('license_plate'));
     }
 }

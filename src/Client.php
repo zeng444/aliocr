@@ -110,6 +110,9 @@ class Client
         $rawText  = $this->extractContent($response);
         $data     = $this->parser->parse($rawText);
 
+        // 业务类型后处理（如清洗噪音字符）
+        $data = $type->processResult($data);
+
         return new OcrResult($rawText, $data, $response);
     }
 
